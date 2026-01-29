@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Repositori Skripsi - KMP Search</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; }
+        .hero { background: #003366; color: white; padding: 40px 0; text-align: center; }
+        .search-card { border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: -30px; }
+        .result-card { border-left: 5px solid #003366; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>REPOSITORI SKRIPSI DIGITAL</h1>
+        <p>Pencarian Berbasis Algoritma Knuth-Morris-Pratt (KMP)</p>
+    </div>
+
+    <div class="container mt-4">
+        <div class="card search-card p-4">
+            <form method="POST" class="d-flex gap-2">
+                <input type="text" name="keyword" class="form-control" placeholder="Cari Judul atau Mata Kuliah..." value="{{ query }}" required>
+                <button type="submit" class="btn btn-primary px-4">CARI</button>
+            </form>
+
+            {% if query %}
+            <hr>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5>Hasil Pencarian: "{{ query }}"</h5>
+                <span class="badge bg-secondary">Kecepatan: {{ time }} ms</span>
+            </div>
+
+            {% if results %}
+                {% for r in results %}
+                <div class="card mb-3 shadow-sm result-card">
+                    <div class="card-body">
+                        <span class="badge bg-info text-dark mb-2">{{ r.matkul }}</span>
+                        <h5 class="card-title fw-bold">{{ r.judul }}</h5>
+                        <p class="text-muted small mb-1">Penulis: {{ r.penulis }}</p>
+                        <p class="card-text">{{ r.deskripsi }}</p>
+                        <a href="/download/{{ r.id }}" class="btn btn-outline-success btn-sm mt-2">Download Detail (.txt)</a>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-warning">Maaf, data tidak ditemukan.</div>
+            {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <footer class="text-center mt-5 py-3 text-muted">
+        <small>&copy; 2026 - pencarian kata kunci skripsi menggunakan string matching</small>
+    </footer>
+</body>
+</html>
